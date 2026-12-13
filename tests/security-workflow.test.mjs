@@ -24,5 +24,5 @@ test("OIDC write permission is scoped to the publishing job", () => {
 test("required action refs match verified upstream release tags", () => {
   assert.ok(ci.includes("actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"));
   assert.ok(ci.includes("actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444"));
-  assert.ok(publish.includes("actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"));
+  assert.ok(ci.includes("actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"));
 });
