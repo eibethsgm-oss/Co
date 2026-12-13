@@ -7,7 +7,7 @@ const publish = await readFile(new URL("../.github/workflows/publish-dev-contain
 
 test("all external CI actions are pinned to immutable commit SHAs", () => {
   for (const source of [ci, publish]) {
-    for (const match of source.matchAll(/^\s*- uses:\s+([^\s]+)/gm)) {
+    for (const match of source.matchAll(/^\s*uses:\s+([^\s]+)/gm)) {
       const ref = match[1];
       if (ref.startsWith("./")) continue;
       assert.match(ref, /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+@[0-9a-f]{40}$/, `mutable or invalid action ref: ${ref}`);
