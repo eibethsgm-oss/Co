@@ -18,6 +18,8 @@ test("all external CI actions are pinned to immutable commit SHAs", () => {
 test("OIDC write permission is scoped to the publishing job", () => {
   const topLevel = publish.match(/^permissions:\n((?:  [^\n]*\n)+)/m)?.[1] ?? "";
   assert.doesNotMatch(topLevel, /id-token:\s*write/);
+  const permissionKeys = topLevel.trim().split("\\n").map((line) => line.trim().split(":")[0]);
+  assert.equal(new Set(permissionKeys).size, permissionKeys.length, "duplicate top-level permissions");
   assert.match(publish, /^  main:\n(?:.*\n)*?    permissions:\n(?:      [^\n]*\n)*      id-token: write\n/m);
 });
 
