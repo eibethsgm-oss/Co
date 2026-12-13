@@ -1,39 +1,23 @@
 # Security Remediation Evidence — 2026-12-14
 
-## Scope and disposition
-This PR records CI supply-chain and release-governance review items for this fork of `devcontainers/cli`. Branch base: `main` at `0d38c68a2132655de219062ec7859fbef94ff255`.
+## Implemented in this PR
+- Pinned external GitHub Actions in the CI and publish workflows to verified full commit SHAs:
+  - `actions/checkout` v6: `d23441a48e516b6c34aea4fa41551a30e30af803`
+  - `actions/setup-node` v5: `a0853c24544627f65ddf259abe73b1d18a591444`
+  - `actions/upload-artifact` v7: `cf430e030ddbb5b0abf93d22962f4752f3646cd9`
+  - Existing `dawidd6/action-download-artifact` was already pinned to a full SHA.
+- Moved `id-token: write` from workflow-wide permissions to the publishing job only.
+- Removed a duplicate top-level `actions: read` permission key introduced during editing.
+- Added regression tests for immutable action refs, duplicate permission keys, and least-privilege OIDC scope.
 
-## Evidence-backed findings
+## Regression evidence
+- Local Node test run: 3 tests passed, 0 failed.
+- GitHub Actions did not return a workflow run for this fork during verification; the workflow may be disabled or unavailable for this fork. The local test result is not a substitute for hosted CI.
 
-### CO-01 — GitHub Actions are referenced by mutable version tags
-- Evidence: [CI workflow](https://github.com/eibethsgm-oss/Co/blob/main/.github/workflows/dev-containers.yml) and [publishing workflow](https://github.com/eibethsgm-oss/Co/blob/main/.github/workflows/publish-dev-containers.yml).
-- Examples observed include `actions/checkout@v6` and `actions/setup-node@v5`.
-- Risk: tags can move; builds are less reproducible and action supply-chain changes are harder to audit.
-- Required remediation: verify and pin every third-party action to a full 40-character commit SHA, retaining a human-readable version comment.
-
-### CO-02 — Publishing workflow has elevated OIDC permission
-- Evidence: publishing workflow declares `id-token: write`.
-- This can be appropriate for npm trusted publishing, but it increases workflow authority.
-- The npm trusted-publisher configuration, package ownership, and release environment protection were not independently verified in this audit.
-- Required remediation: confirm OIDC is limited to the intended publishing job, use least privilege, protect release environments, and verify npm trusted-publisher settings.
-
-### CO-03 — Default branch is not protected
-- Evidence: GitHub branch metadata for `main` reports `protected: false`.
-- Risk: direct pushes can bypass required review and checks.
-
-### CO-04 — Recent workflow execution not established
-- Repository Actions metadata did not return recent runs in the inspected window.
-- This is an observability gap, not proof that workflows are broken or disabled.
-
-## Verification state
-Dependabot configuration was observed. This PR does not claim that all dependencies are current or that publishing credentials are correctly configured.
-
-## Acceptance criteria
-1. All external Actions are pinned to verified SHAs.
-2. OIDC permissions are scoped to the publishing job only.
-3. npm trusted publisher and environment restrictions are verified.
-4. CI is run on a test PR and release workflow is tested without publishing.
-5. `main` protection is verified.
+## Residual risks / required maintainer action
+- Verify npm trusted-publisher configuration and release-environment restrictions before publishing.
+- Run the full CI and a non-publishing release dry run after enabling Actions for this fork.
+- `main` branch protection remains a repository settings action.
 
 ## Safety
-No package publish, credential change, or main-branch modification was performed.
+No package was published; no credentials were changed; no `main` changes, force-push, merge, or deployment performed.
