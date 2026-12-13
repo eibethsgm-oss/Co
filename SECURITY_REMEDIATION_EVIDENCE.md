@@ -11,7 +11,7 @@
 - Added regression tests for immutable action refs, duplicate permission keys, and least-privilege OIDC scope.
 
 ## Regression evidence
-- Local Node test run: 3 tests passed, 0 failed.
+- Local Node test run against the branch workflow files: 3 tests passed, 0 failed. GitHub Actions returned no workflow runs for this fork, so hosted CI remains unverified.
 - GitHub Actions did not return a workflow run for this fork during verification; the workflow may be disabled or unavailable for this fork. The local test result is not a substitute for hosted CI.
 
 ## Residual risks / required maintainer action
